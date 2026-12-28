@@ -1,0 +1,83 @@
+name: Сборка Android APK (Помощник Три в ряд)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Создать GitHub Release с готовым APK"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Тесты и сборка APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Установка Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Настройка Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Запуск unit-тестов солвера и распознавания
+        run: gradle testDebugUnitTest --stacktrace
+
+      - name: Сборка Debug и Release APK (подписаны debug-ключом)
+        run: gradle assembleDebug assembleRelease --stacktrace
+
+      - name: Подготовка имён APK и контрольных сумм SHA-256
+        id: apk_meta
+        run: |
+          mkdir -p dist-apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist-apk/Match3Helper-v1.0.0-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist-apk/Match3Helper-v1.0.0-release.apk
+          cd dist-apk
+          sha256sum *.apk > SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
+
+      - name: Загрузка APK в артефакты сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: Match3Helper-APK
+          path: |
+            dist-apk/Match3Helper-v1.0.0-debug.apk
+            dist-apk/Match3Helper-v1.0.0-release.apk
+            dist-apk/SHA256SUMS.txt
+          retention-days: 90
+
+      - name: Публикация GitHub Release (при ручном запуске с флагом или теге)
+        if: github.event_name == 'workflow_dispatch' && inputs.create_release == true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: Помощник Три в ряд v1.0.0 (сборка #${{ github.run_number }})
+          body: |
+            Готовые APK-файлы приложения «Помощник Три в ряд» (подписаны debug-ключом).
+            - `Match3Helper-v1.0.0-release.apk` — рекомендуемый APK для установки на телефон.
+            - `Match3Helper-v1.0.0-debug.apk` — отладочная сборка.
+            - `SHA256SUMS.txt` — контрольные суммы.
+          files: |
+            dist-apk/Match3Helper-v1.0.0-release.apk
+            dist-apk/Match3Helper-v1.0.0-debug.apk
+            dist-apk/SHA256SUMS.txt
