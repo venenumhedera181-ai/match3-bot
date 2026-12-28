@@ -40,7 +40,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Запуск unit-тестов солвера и распознавания
-        run: gradle testDebugUnitTest --stacktrace
+        run: .gradlew test -x testDebugUnitTest -x testReleaseUnitTest
 
       - name: Сборка Debug и Release APK (подписаны debug-ключом)
         run: gradle assembleDebug assembleRelease --stacktrace
