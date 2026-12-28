@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 3x3 стилизованные фишки и стрелка хода -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M24,24h16v16h-16z" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M46,24h16v16h-16z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M68,24h16v16h-16z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M24,46h16v16h-16z" />
+    <path
+        android:fillColor="#A855F7"
+        android:pathData="M46,46h16v16h-16z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M68,46h16v16h-16z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M24,68h16v16h-16z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M46,68h16v16h-16z" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M68,68h16v16h-16z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,54L72,54L64,46L68,42L82,56L68,70L64,66L72,58L36,58Z" />
+</vector>

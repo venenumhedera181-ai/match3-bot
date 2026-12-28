@@ -1,0 +1,1 @@
+-keep class ru.match3helper.overlay.** { *; }

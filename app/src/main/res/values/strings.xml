@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Помощник Три в ряд</string>
+    <string name="accessibility_service_label">Помощник Три в ряд (жесты)</string>
+    <string name="accessibility_service_description">Используется исключительно для выполнения свайпов по игровому полю в режиме авто-игры или по кнопке «Выполнить ход». Приложение не читает текст экрана и пароли.</string>
+
+    <!-- Статусы оверлея -->
+    <string name="status_idle">Ожидание</string>
+    <string name="status_searching">Поиск хода</string>
+    <string name="status_found">Ход найден</string>
+    <string name="status_executing">Выполняю</string>
+    <string name="status_paused">Пауза</string>
+    <string name="status_stopped">Остановлено</string>
+
+    <!-- Кнопки оверлея и управления -->
+    <string name="btn_start">Старт</string>
+    <string name="btn_pause">Пауза</string>
+    <string name="btn_find_move">Найти ход</string>
+    <string name="btn_execute_move">Выполнить ход</string>
+    <string name="btn_calibrate">Калибровка</string>
+    <string name="btn_debug">Отладка</string>
+    <string name="btn_stop">Стоп</string>
+    <string name="btn_settings">Настройки</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="btn_reset">Сбросить</string>
+    <string name="btn_grant">Разрешить</string>
+    <string name="btn_launch_overlay">Включить оверлей и захват экрана</string>
+
+    <!-- Разрешения и пояснения -->
+    <string name="perm_section_title">Разрешения устройства</string>
+    <string name="perm_overlay_title">Оверлей поверх других окон</string>
+    <string name="perm_overlay_desc">Нужно для показа прозрачной стрелки-подсказки и компактной панели управления поверх браузера с игрой.</string>
+    <string name="perm_capture_title">Захват экрана (MediaProjection)</string>
+    <string name="perm_capture_desc">Нужно в каждом сеансе для локального анализа цветов фишек на поле. Снимки обрабатываются в памяти и не сохраняются на диск.</string>
+    <string name="perm_accessibility_title">Спец. возможности (жесты)</string>
+    <string name="perm_accessibility_desc">Нужно только для выполнения свайпов (dispatchGesture) по кнопке «Выполнить ход» или в режиме авто-игры. Чтение текста и паролей отключено.</string>
+    <string name="perm_notifications_title">Уведомления (Android 13+)</string>
+    <string name="perm_notifications_desc">Нужно для отображения постоянного уведомления фонового сервиса с кнопками быстрого управления и остановки.</string>
+    <string name="perm_granted">Выдано</string>
+    <string name="perm_missing">Не выдано</string>
+    <string name="perm_session_ready">Готово к запуску</string>
+    <string name="perm_session_required">Запрашивается при старте</string>
+
+    <!-- Режимы работы -->
+    <string name="mode_title">Режим работы</string>
+    <string name="mode_hints_only">Только подсказки (по умолчанию)</string>
+    <string name="mode_auto_play">Авто-игра (авто-свайпы)</string>
+    <string name="mode_auto_warning">Убедитесь, что автоматизация разрешена правилами выбранной игры или сайта.</string>
+
+    <!-- Уведомление сервиса -->
+    <string name="notif_channel_name">Анализ и оверлей Три в ряд</string>
+    <string name="notif_channel_desc">Постоянное уведомление работы захвата экрана и оверлея</string>
+    <string name="notif_title">Помощник Три в ряд</string>
+    <string name="notif_text_status">Статус: %1$s</string>
+
+    <!-- Настройки -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_confidence_threshold">Порог уверенности распознавания</string>
+    <string name="settings_rows">Строки (Rows)</string>
+    <string name="settings_cols">Столбцы (Cols)</string>
+    <string name="settings_palette">Палитра цветов</string>
+    <string name="settings_animation_delay">Задержка анимации (мс)</string>
+    <string name="settings_swipe_duration">Длительность свайпа (мс)</string>
+    <string name="settings_search_depth">Максимальная глубина поиска</string>
+    <string name="settings_search_timeout">Лимит времени поиска (мс)</string>
+    <string name="settings_profile_name">Профиль (пакет браузера / игра)</string>
+    <string name="settings_language">Язык интерфейса</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+
+    <!-- Палитры -->
+    <string name="palette_standard">Стандартная яркая (6 цветов)</string>
+    <string name="palette_pastel">Пастельная веб-игра (6 цветов)</string>
+    <string name="palette_saturated">Контрастная неоновая (6 цветов)</string>
+
+    <!-- Калибровка и ошибки -->
+    <string name="calib_title">Калибровка игрового поля</string>
+    <string name="calib_hint">Перетащите 4 угловых маркера на края сетки игрового поля и нажмите «Сохранить».</string>
+    <string name="calib_test_title">Проверка распознавания (8×8 тест)</string>
+    <string name="calib_test_btn">Проверить на тестовом поле</string>
+    <string name="err_no_overlay_perm">Сначала выдайте разрешение на отображение поверх других окон.</string>
+    <string name="err_no_accessibility">Включите сервис специальных возможностей для выполнения свайпов.</string>
+    <string name="err_capture_lost">Захват экрана остановлен системой. Работа поставлена на паузу.</string>
+    <string name="err_no_moves">Доступных ходов не найдено. Проверьте калибровку или палитру.</string>
+    <string name="err_low_confidence">Низкая уверенность распознавания. Выполните повторную калибровку.</string>
+    <string name="err_move_no_effect">Ход не изменил доску. Поиск альтернативного варианта.</string>
+
+    <!-- Дисклеймер -->
+    <string name="disclaimer_text">Только для игр и сайтов, где автоматизация разрешена правилами. Все вычисления выполняются локально на устройстве без отправки данных в сеть.</string>
+</resources>

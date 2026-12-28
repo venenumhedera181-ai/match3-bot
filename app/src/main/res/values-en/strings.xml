@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Match-3 Helper</string>
+    <string name="accessibility_service_label">Match-3 Helper (Gestures)</string>
+    <string name="accessibility_service_description">Used exclusively to perform swipes on the game board in auto-play mode or when pressing Execute Move. Does not read screen text or passwords.</string>
+
+    <string name="status_idle">Idle</string>
+    <string name="status_searching">Searching</string>
+    <string name="status_found">Move Found</string>
+    <string name="status_executing">Executing</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_stopped">Stopped</string>
+
+    <string name="btn_start">Start</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_find_move">Find Move</string>
+    <string name="btn_execute_move">Execute Move</string>
+    <string name="btn_calibrate">Calibrate</string>
+    <string name="btn_debug">Debug</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_settings">Settings</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_grant">Grant</string>
+    <string name="btn_launch_overlay">Start Overlay &amp; Screen Capture</string>
+
+    <string name="perm_section_title">Device Permissions</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Required to draw the transparent hint arrow and floating control bar over the browser game.</string>
+    <string name="perm_capture_title">Screen Capture (MediaProjection)</string>
+    <string name="perm_capture_desc">Required per session to classify board tiles locally in memory. Screenshots are never saved to disk by default.</string>
+    <string name="perm_accessibility_title">Accessibility Service (Gestures)</string>
+    <string name="perm_accessibility_desc">Required only to dispatch swipe gestures when executing moves. Window text and password reading is disabled.</string>
+    <string name="perm_notifications_title">Notifications (Android 13+)</string>
+    <string name="perm_notifications_desc">Required to show the foreground service notification with quick pause/stop actions.</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_missing">Missing</string>
+    <string name="perm_session_ready">Ready</string>
+    <string name="perm_session_required">Requested on start</string>
+
+    <string name="mode_title">Operation Mode</string>
+    <string name="mode_hints_only">Hints Only (Default)</string>
+    <string name="mode_auto_play">Auto-Play (Auto Swipes)</string>
+    <string name="mode_auto_warning">Ensure automation is allowed by the rules of the target game or website.</string>
+
+    <string name="notif_channel_name">Match-3 Analysis &amp; Overlay</string>
+    <string name="notif_channel_desc">Foreground notification for screen capture and overlay control</string>
+    <string name="notif_title">Match-3 Helper</string>
+    <string name="notif_text_status">Status: %1$s</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_confidence_threshold">Recognition confidence threshold</string>
+    <string name="settings_rows">Rows</string>
+    <string name="settings_cols">Columns</string>
+    <string name="settings_palette">Color Palette</string>
+    <string name="settings_animation_delay">Animation delay (ms)</string>
+    <string name="settings_swipe_duration">Swipe duration (ms)</string>
+    <string name="settings_search_depth">Max search depth</string>
+    <string name="settings_search_timeout">Search time limit (ms)</string>
+    <string name="settings_profile_name">Profile (browser package / game)</string>
+    <string name="settings_language">Interface Language</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_en">English</string>
+
+    <string name="palette_standard">Standard Vivid (6 colors)</string>
+    <string name="palette_pastel">Pastel Web Game (6 colors)</string>
+    <string name="palette_saturated">High-Contrast Neon (6 colors)</string>
+
+    <string name="calib_title">Board Calibration</string>
+    <string name="calib_hint">Drag the 4 corner markers onto the game grid corners and tap Save.</string>
+    <string name="calib_test_title">Recognition Check (8x8 test)</string>
+    <string name="calib_test_btn">Test on Sample Board</string>
+    <string name="err_no_overlay_perm">Please grant the Display Over Other Apps permission first.</string>
+    <string name="err_no_accessibility">Enable the Accessibility Service to execute swipes.</string>
+    <string name="err_capture_lost">Screen capture was stopped by the system. Paused.</string>
+    <string name="err_no_moves">No valid moves found. Check calibration or palette.</string>
+    <string name="err_low_confidence">Low recognition confidence. Please recalibrate the board.</string>
+    <string name="err_move_no_effect">Move did not change the board. Trying alternative.</string>
+
+    <string name="disclaimer_text">Intended only for games and sites where automation is permitted. All processing runs locally on-device with zero network telemetry.</string>
+</resources>
